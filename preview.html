@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Question ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffd6e7);display:flex;justify-content:center;align-items:center;overflow:hidden}
+.hearts{position:fixed;width:100%;height:100%;pointer-events:none}
+.heart{position:absolute;color:#ff4d88;font-size:20px;animation:float 8s linear infinite}
+@keyframes float{from{transform:translateY(100vh);opacity:1}to{transform:translateY(-120vh);opacity:0}}
+.card{width:90%;max-width:400px;background:white;padding:25px;border-radius:25px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+h1{color:#ff4d88;margin-bottom:15px}
+input{width:100%;padding:12px;margin:8px 0;border:2px solid #ffd1dc;border-radius:12px}
+button{border:none;border-radius:15px;padding:12px 20px;margin:8px;font-size:16px;cursor:pointer;transition:.3s}
+.yes{background:#ff4d88;color:white}.no{background:#ddd}.hidden{display:none}
+#message{font-size:20px;color:#ff4d88;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<div class="card">
+<div id="page1">
+<h1>Someone Special Has A Question 💌</h1>
+<input type="text" placeholder="Your Name ❤️">
+<input type="date">
+<input type="email" placeholder="Your Email 📧">
+<button class="yes" onclick="nextPage()">Continue ❤️</button>
+</div>
+<div id="page2" class="hidden">
+<h1>Just One Question... 💕</h1>
+<p style="margin-bottom:20px">Do you believe some people are worth taking a chance on? 🥺❤️</p>
+<button class="yes" onclick="showProposal()">Yes 💖</button>
+<button class="no" id="noBtn">No 💔</button>
+</div>
+<div id="page3" class="hidden">
+<div id="message">
+🌹<br><br>
+Every conversation with you became a memory worth keeping.<br><br>
+Every smile of yours became a reason to smile back. ❤️<br><br>
+And now there's just one thing I want to ask... 🥺💍<br><br>
+<strong>Will you be mine? ❤️</strong><br><br>
+💖 You just made someone very happy. 💖
+</div>
+</div>
+</div>
+<script>
+function nextPage(){page1.classList.add("hidden");page2.classList.remove("hidden");}
+function showProposal(){page2.classList.add("hidden");page3.classList.remove("hidden");}
+let scale=1;
+noBtn.addEventListener("click",function(){scale-=0.15;if(scale<0.15){this.innerHTML="🥺";scale=0.15;}this.style.transform=`scale(${scale})`;});
+function createHeart(){const h=document.createElement("div");h.className="heart";h.innerHTML="❤️";h.style.left=Math.random()*100+"vw";h.style.fontSize=(15+Math.random()*25)+"px";hearts.appendChild(h);setTimeout(()=>h.remove(),8000);}
+setInterval(createHeart,300);
+</script>
+</body>
+</html>
